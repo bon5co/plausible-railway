@@ -4,7 +4,11 @@
 
 **Deploy on Railway:** [Plausible CE template](https://railway.com/deploy/plausible-ce-or-just-updated-google-anal?referralCode=Z1xivh&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-Plausible Community Edition v3.2.1 packaged for Railway.
+Plausible Community Edition (the v3 line) packaged for Railway. The image is built
+`FROM ghcr.io/plausible/community-edition:v3`, upstream's rolling major tag, and a
+scheduled build (Mondays 03:00 UTC, and on every push to `main`) republishes it as
+`ghcr.io/bon5co/plausible-railway:v3` (also `:latest`), so it follows each v3 release and
+never crosses to v4 on its own.
 
 The stock image opens its HTTP port with an empty user table, and Plausible's
 first-launch flow lets **any** anonymous visitor register the first account —
@@ -35,4 +39,4 @@ This wrapper:
 Everything else is stock Plausible CE configuration (`BASE_URL`, `DATABASE_URL`,
 `CLICKHOUSE_DATABASE_URL`, `SECRET_KEY_BASE`, `TOTP_VAULT_KEY`, …).
 
-Image: `ghcr.io/bon5co/plausible-railway:v3.2.1`
+Image: `ghcr.io/bon5co/plausible-railway:v3`

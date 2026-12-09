@@ -7,7 +7,10 @@
 #      working password reset (Plausible CE has no offline reset and a
 #      fresh deploy has no SMTP);
 #   3. closes public registration by default.
-FROM ghcr.io/plausible/community-edition:v3.2.1
+# upstream: plausible/community-edition
+# Upstream publishes the rolling major tag :v3, so the wrapper follows it; the
+# weekly scheduled build re-pulls the base and republishes ghcr.io/bon5co/plausible-railway:v3.
+FROM ghcr.io/plausible/community-edition:v3
 
 ENV DISABLE_REGISTRATION=true
 
